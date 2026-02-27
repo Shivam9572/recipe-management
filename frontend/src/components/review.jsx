@@ -60,7 +60,7 @@ export default function review({ id }) {
     </ListItem>
      <List sx={{ width: '100%', maxWidth: 360 }}>
       {reviews.map(review => {
-        return <ReviewListComponent data={review} />
+        return <ReviewListComponent key={review.id} data={review} />
       })}
     </List> 
   </>)

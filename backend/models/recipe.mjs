@@ -37,6 +37,9 @@ export default sequelize.define("recipe",{
     image:{
         type:DataTypes.STRING,
     },
+    key:{
+        type:DataTypes.STRING
+    },
     averagerating:{
         type:DataTypes.FLOAT,
         defaultValue:0

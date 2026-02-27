@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
@@ -52,7 +52,7 @@ export const AuthProvider = ({ children }) => {
             alert("login successfully");
 
             localStorage.setItem("collections", data);
-            
+
             setIsAuthenticated(true);
 
 
@@ -112,10 +112,31 @@ export const AuthProvider = ({ children }) => {
             alert("something went wrong");
         }
     }
-    
 
+    const handleShare = async (id,title,description) => {
+        const url = `${window.location.origin}/recipe/${id}`;
+
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: title,
+                    text: description,
+                    url: url,
+                });
+            } catch (err) {
+                console.log("Share cancelled");
+            }
+        } else {
+            try {
+                await navigator.clipboard.writeText(url);
+                alert("Link copied to clipboard!");
+            } catch (err) {
+                alert("Copy failed");
+            }
+        }
+    };
     return (
-        <AuthContext.Provider value={{ isAuthenticated, setIsAuthenticated, user, setUser, login, signup, logout, baseApi }}>
+        <AuthContext.Provider value={{ isAuthenticated, setIsAuthenticated, user, setUser, login, signup, logout, baseApi,handleShare }}>
             {children}
         </AuthContext.Provider>
     )

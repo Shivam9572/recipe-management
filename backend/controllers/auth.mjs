@@ -44,7 +44,7 @@ export const login = async (req, res) => {
 
 export const register = async (req, res) => {
     try {
-        let { name, email, password, cPassword } = req.body;
+        let { name, email, password, cPassword,bio } = req.body;
 
         if (!name || !email || !password || !cPassword) {
             throw new Error("details must be required");
@@ -64,19 +64,5 @@ export const register = async (req, res) => {
     } catch (error) {
         console.log(error);
         res.status(201).json({ "success": false, message: error.message });
-    }
-}
-export const me=async(req,res)=>{
-    try {
-         let user=await User.findOne({where:{id:req.id},attributes:["id","email"]});
-         if(!user){
-            res.status(201).json({message:"user not found"});
-            return;
-
-         }
-         res.status(200).json({user});
-    } catch (error) {
-        console.log(error);
-        res.status(201).json({message:error.message});
     }
 }

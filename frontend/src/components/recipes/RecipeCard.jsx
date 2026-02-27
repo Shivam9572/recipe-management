@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/auth";
 
 export default function RecipeCard({ item,owner,onDelete  }) {
-  const {isAuthenticated,baseApi}=useContext(AuthContext);
+  const {isAuthenticated,baseApi,handleShare}=useContext(AuthContext);
   const navigate=useNavigate();
   const deleteHandle=async()=>{
       try {
@@ -71,7 +71,7 @@ export default function RecipeCard({ item,owner,onDelete  }) {
           {owner?(<><Button variant="contained" sx={{background:"red", margin:"0.5rem"}} onClick={editHandle}>Edit</Button><Button variant="contained" sx={{background:"red"}} onClick={()=>deleteHandle()}>Delete</Button></>):null}
         </Grid>
         <Grid>
-          <><Button>Share</Button><Button onClick={()=>navigate("/recipe/"+item.id)}>More details</Button></>
+          <><Button onClick={()=>handleShare(item.id,item.title,item.description)}>Share</Button><Button onClick={()=>navigate("/recipe/"+item.id)}>More details</Button></>
         </Grid>
         </Grid>
         

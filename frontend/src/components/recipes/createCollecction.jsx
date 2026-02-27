@@ -30,7 +30,7 @@ export default function CreateCollectionForm({ onAdd }) {
     };
     let collections=JSON.parse(localStorage.getItem("collections"));
     collections.push(newCollection);
-    console.log(collections);
+    
     localStorage.setItem("collections",JSON.stringify(collections));
     onAdd(newCollection);
     setName("");

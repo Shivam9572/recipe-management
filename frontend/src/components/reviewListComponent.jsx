@@ -26,7 +26,7 @@ export default function ReviewListComponent({ data }) {
           {/* Avatar */}
           <Avatar
             alt={data["user.name"]}
-            src="/static/images/avatar/1.jpg"
+            src={data["user.ProfileImage"]|| ""}
             sx={{ width: 50, height: 50 }}
           />
 
@@ -42,18 +42,13 @@ export default function ReviewListComponent({ data }) {
               <Typography variant="h6" fontWeight="600">
                 {data["user.name"]}
               </Typography>
-
-              <Rating
-                value={data.rating || 4}
-                readOnly
-                size="small"
-              />
+               <Typography variant="caption" color="text.secondary">
+              {new Date(data.createdAt).toLocaleDateString()}
+            </Typography>
             </Stack>
 
             {/* Date (optional) */}
-            <Typography variant="caption" color="text.secondary">
-              {new Date(data.createdAt).toLocaleDateString()}
-            </Typography>
+            
 
             <Divider sx={{ my: 1 }} />
 
@@ -63,6 +58,7 @@ export default function ReviewListComponent({ data }) {
               sx={{
                 lineHeight: 1.6,
                 color: "#444",
+                justifyContent:"start"
               }}
             >
               {data.comment}

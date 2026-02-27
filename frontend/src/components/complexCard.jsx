@@ -23,7 +23,7 @@ import { Popover, List, ListItemButton, ListItemText } from "@mui/material";
 
 
 export default function ComplexCard({ recipe }) {
-  const { baseApi, isAuthenticated } = useContext(AuthContext);
+  const { baseApi, isAuthenticated,handleShare } = useContext(AuthContext);
   let [collections, setCollections] = isAuthenticated ? useState((JSON.parse(localStorage.getItem("collections")))) : useState([]);
   const [saveFavourite, setSaveFavorite] = useState({});
   
@@ -50,7 +50,7 @@ export default function ComplexCard({ recipe }) {
       return;
     }
     setAnchorEl(event.currentTarget);
-    console.log(collections);
+    
   };
 
   const handleClose = () => {
@@ -77,16 +77,12 @@ export default function ComplexCard({ recipe }) {
         return;
       }
 
-      collections.forEach((e) => {
-        if (e["id"] == id) {
-          e.favourites.push(recipe.id)
-        }
-      });
+      
       localStorage.setItem("collections", JSON.stringify(collections));
       setFavourite(true);
 
-
-      collections[id].favourites.push(recipe.id);
+      
+      collections[id]?.favourites?.push(recipe.id);
       localStorage.setItem("collections", JSON.stringify(collections));
       setCollections(collections);
 
@@ -240,7 +236,7 @@ export default function ComplexCard({ recipe }) {
               )}
             </List>
           </Popover>
-          <IconButton>
+          <IconButton onClick={()=>handleShare(recipe.id,recipe.title,recipe.description)}>
             <ShareIcon />
           </IconButton>
         </Stack>

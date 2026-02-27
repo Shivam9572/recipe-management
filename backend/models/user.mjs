@@ -26,7 +26,7 @@ export default sequelize.define("user", {
     },
     ProfileImage: {
         type: DataTypes.STRING,
-        defaultValue: "/profile.image"
+        
     },
     bio: {
         type: DataTypes.TEXT
@@ -48,5 +48,8 @@ export default sequelize.define("user", {
         type: DataTypes.INTEGER,
         allowNull: false,
         defaultValue: 0
+    },
+    key:{
+        type:DataTypes.STRING
     }
 });

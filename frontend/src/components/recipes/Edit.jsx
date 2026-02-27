@@ -124,7 +124,8 @@ export default function EditRecipe() {
         });
         localStorage.removeItem("recipe");
         if(res.status==200){
-            navigate("/profile");
+           let profile=JSON.parse(localStorage.getItem("profile"));
+            navigate("/profile/"+profile/id);
             return;
         }
      } catch (error) {

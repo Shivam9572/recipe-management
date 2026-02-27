@@ -3,7 +3,7 @@ import User from "../models/user.mjs";
 import Recipe from "../models/recipe.mjs";
 import Follow from "../models/follow.mjs";
 import s3 from "../utils/aws.mjs";
-import { PutObjectCommand } from "@aws-sdk/client-s3";
+import { PutObjectCommand,DeleteObjectCommand } from "@aws-sdk/client-s3";
 
 
 export const getProfile = async (req, res) => {
@@ -73,10 +73,17 @@ export const getRecipeByUser = async (req, res) => {
 export const updateProfile = async (req, res) => {
     try {
         let { name, email, bio } = req.body;
-
-
+         if (!req.id) {
+            res.status(401).json({ message: "unnauthorization" });
+            return;
+        }
+        let user = await User.findOne({ where: {id:req.id}  });
+                if(!user){
+                   res.status(401).json({ messgage: "user not found" });
+                   return;
+                }
         if (req.file) {
-            let fileName = Date.now() + "-" + req.file.originalname;
+            let fileName ='profile/'+Date.now() + "-" + req.file.originalname;
             const command = new PutObjectCommand({
                 Bucket: "recipe-share-9572",
                 Key: fileName,
@@ -84,13 +91,21 @@ export const updateProfile = async (req, res) => {
                 ContentType: req.file.mimetype,
             });
             await s3.send(command);
+            if((user.toJSON()).key){
+                const deleteCommand = new DeleteObjectCommand({
+                Bucket: "recipe-share-9572",
+                Key: (user.toJSON()).key,
+                
+                });
+              await s3.send(deleteCommand);
+            }
             const imageUrl = `https://recipe-share-9572.s3.ap-south-1.amazonaws.com/${fileName}`;
-            let user = await User.update({ name, email, bio, ProfileImage: imageUrl }, { where: { id: req.id } });
+            await user.update({ name, email, bio, ProfileImage: imageUrl,key:fileName }, { where: { id: req.id } });
             res.status(200).json({ success: true, imageUrl });
             return;
         }
 
-        await User.update({ name, email, bio }, { where: { id: req.id } })
+        await user.update({ name, email, bio }, { where: { id: req.id } })
         res.status(200).json({ success: true });
     } catch (error) {
         console.log(error);

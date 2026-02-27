@@ -1,11 +1,13 @@
 import { Paper, Typography, Grid, Rating, Button } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../../context/auth";
+import { useContext } from "react";
 
 
 
 export default function RecipeCard({ item,onDelete }) {
   const navigate=useNavigate();
-  
+  const {handleShare}=useContext(AuthContext);
   
   return (
     <Paper
@@ -46,7 +48,7 @@ export default function RecipeCard({ item,onDelete }) {
 
           <Rating value={item.averagerating || 0} readOnly />
         <Grid>
-          <><Button>Share</Button><Button onClick={()=>navigate("/recipe/"+item.id)}>More details</Button></>
+          <><Button onClick={()=>handleShare(item.id,item.title,item.description)}>Share</Button><Button onClick={()=>navigate("/recipe/"+item.id)}>More details</Button></>
         </Grid>
         <Grid>
           <><Button variant="contained" sx={{background:"red"}} onClick={onDelete}>Delete</Button></>
